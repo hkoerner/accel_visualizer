@@ -3,7 +3,7 @@
 <head>
     <title>Rowing Stroke Visualizer Dashboard</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -31,7 +31,7 @@
             width: 100%;
         }
         #map-container {
-            height: 40vh;
+            height: 38vh;
             min-height: 280px;
         }
         #acc-container {
@@ -48,8 +48,14 @@
             font-weight: 600;
             color: #212529;
         }
-        #metrics-table-container {
-            overflow-x: auto;
+        #metrics-panel {
+            min-height: 90px;
+            height: auto !important;
+            overflow: visible !important;
+        }
+        #metrics-table-container { 
+            overflow-x: auto !important;
+            overflow-y: visible !important;
             -webkit-overflow-scrolling: touch;
             background-color: #fdfdfe;
             width: 100%;
@@ -65,7 +71,8 @@
             color: #6c757d;
             border-bottom: 2px solid #dee2e6;
             font-weight: 600;
-            padding: 6px 8px;
+            padding: 8px 10px;
+            display: table-cell !important;
         }
         td {
             color: #212529;
@@ -75,19 +82,39 @@
             border-bottom: 1px solid #f1f3f5;
         }
         /* Responsive Layout Rules */
-        @media (min-width: 768px) and (max-width: 991px) {
-            /* Tablet Portrait Optimization */
-            #map-container {
-                height: 42vh;
+        @media (max-width: 767px) {
+            #metrics-panel {
+                margin-top: 4px;
+                padding: 10px;
             }
-            #acc-container {
-                height: 38vh;
+            table {
+                font-size: 11px;
             }
-            #dashboard-container {
-                gap: 6px;
+            th, td {
+                padding: 8px 6px;
             }
         }
-        @media (min-width: 992px) {
+        /* Target Tablet and Small Laptop viewports, including 11" 1900x1200 landscapes */
+        @media (min-width: 768px) and (max-width: 1200px) {
+            #dashboard-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .full-width-on-desktop {
+                grid-column: span 2;
+            }
+            #map-container {
+                height: 48vh;
+            }
+            #acc-container {
+                height: 48vh;
+            }
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+        @media (min-width: 1201px) {
             #dashboard-container {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
@@ -96,7 +123,7 @@
             .full-width-on-desktop {
                 grid-column: span 2;
             }
-            #map-container {
+            #map-container { 
                 height: 55vh;
             }
             #acc-container {
@@ -183,7 +210,7 @@
                 const prevRow = getPrevData();
                 const nextRow = getNextData();
 
-                document.getElementById('profile-title').innerText =
+                document.getElementById('profile-title').innerText = 
                     `Acceleration Comparison: Stroke ${strokeNum} (Cadence: ${row.cadence_bin})`;
 
                 const tbody = document.getElementById('metrics-values');
