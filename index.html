@@ -3,7 +3,7 @@
 <head>
     <title>Rowing Stroke Visualizer Dashboard</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -30,12 +30,9 @@
             box-sizing: border-box;
             width: 100%;
         }
-        /*    min-height: 280px; */
         #map-container {
             height: 38vh;
         }
-        /*    height: 35vh; */
-        /*    min-height: 260px; */
         #acc-container {
             height: 38vh;
         }
@@ -50,11 +47,15 @@
             color: #212529;
         }
         #metrics-panel {
+            display: block !important;
+            visibility: visible !important;
             min-height: 90px;
             height: auto !important;
             overflow: visible !important;
         }
-        #metrics-table-container { 
+        #metrics-table-container {
+            display: block !important;
+            visibility: visible !important;
             overflow-x: auto !important;
             overflow-y: visible !important;
             -webkit-overflow-scrolling: touch;
@@ -85,8 +86,14 @@
         /* Responsive Layout Rules */
         @media (max-width: 767px) {
             #metrics-panel {
-                margin-top: 4px;
+                display: block !important;
+                visibility: visible !important;
+                margin-top: 8px;
                 padding: 10px;
+            }
+            #metrics-table-container {
+                display: block !important;
+                visibility: visible !important;
             }
             table {
                 font-size: 11px;
@@ -102,7 +109,7 @@
                 grid-template-columns: 1fr 1fr;
                 gap: 8px;
             }
-            .full-width-on-desktop {
+            .full-width-on-desktop { 
                 grid-column: span 2;
             }
             #map-container {
@@ -124,7 +131,7 @@
             .full-width-on-desktop {
                 grid-column: span 2;
             }
-            #map-container { 
+            #map-container {
                 height: 55vh;
             }
             #acc-container {
