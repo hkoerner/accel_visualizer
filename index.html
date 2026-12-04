@@ -16,7 +16,7 @@
         #dashboard-container {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 12px;
             max-width: 1400px;
             margin: 0 auto;
             width: 100%;
@@ -31,10 +31,10 @@
             width: 100%;
         }
         #map-container {
-            height: 38vh;
+            height: 300px; /* Fixed height on mobile to prevent overlapping / squashing */
         }
         #acc-container {
-            height: 38vh;
+            height: 280px; /* Fixed height on mobile to prevent overlapping / squashing */
         }
         #map_div, #acc_div {
             height: 100% !important;
@@ -85,10 +85,16 @@
         }
         /* Responsive Layout Rules */
         @media (max-width: 767px) {
+            #map-container {
+                height: 300px !important;
+            }
+            #acc-container {
+                height: 280px !important;
+            }
             #metrics-panel {
                 display: block !important;
                 visibility: visible !important;
-                margin-top: 8px;
+                margin-top: 4px;
                 padding: 10px;
             }
             #metrics-table-container {
@@ -109,14 +115,14 @@
                 grid-template-columns: 1fr 1fr;
                 gap: 8px;
             }
-            .full-width-on-desktop { 
+            .full-width-on-desktop {
                 grid-column: span 2;
             }
             #map-container {
-                height: 48vh;
+                height: 48vh !important;
             }
             #acc-container {
-                height: 48vh;
+                height: 48vh !important;
             }
             th, td {
                 padding: 10px 8px;
@@ -132,10 +138,10 @@
                 grid-column: span 2;
             }
             #map-container {
-                height: 55vh;
+                height: 55vh !important;
             }
             #acc-container {
-                height: 55vh;
+                height: 55vh !important;
             }
         }
     </style>
@@ -195,7 +201,7 @@
         const accDiv = document.getElementById('acc_div');
 
         if (mapDiv && accDiv) {
-            const resizeObserver = new ResizeObserver(() => {
+            const resizeObserver = new ResizeObserver(() => { 
                 Plotly.Plots.resize(mapDiv);
                 Plotly.Plots.resize(accDiv);
             });
