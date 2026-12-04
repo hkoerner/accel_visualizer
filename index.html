@@ -11,59 +11,65 @@
             background-color: #f8f9fa;
             color: #333;
             width: 100%;
-            overflow-x: hidden;
+            height: 100%;
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            padding: 8px;
+            padding: 12px;
             box-sizing: border-box;
+            overflow-y: auto !important;
         }
         #dashboard-container {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 24px;
             max-width: 1400px;
             margin: 0 auto;
             width: 100%;
+            padding-bottom: 60px;
         }
         .panel {
             background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.08);
             border: 1px solid #e9ecef;
-            padding: 12px;
+            padding: 16px;
             box-sizing: border-box;
             width: 100%;
+            position: relative;
         }
         #map-container {
-            height: 380px;
+            height: 440px;
+            min-height: 400px;
+            margin-bottom: 8px;
+        }
+        #acc-panel {
+            margin-top: 12px;
+            padding-bottom: 24px;
         }
         #acc-container {
-            height: 320px;
+            height: 360px;
+            min-height: 330px;
+            position: relative;
+            margin-top: 8px;
         }
         #map_div, #acc_div {
             height: 100% !important;
             width: 100% !important;
         }
         .section-title {
-            margin: 0 0 8px 0;
-            font-size: 14px;
+            margin: 0 0 12px 0;
+            font-size: 15px;
             font-weight: 600;
             color: #212529;
         }
         #metrics-panel {
-            display: block !important;
-            visibility: visible !important;
             min-height: 90px;
             height: auto !important;
-            overflow: visible !important;
+            margin-top: 12px;
         }
         #metrics-table-container {
-            display: block !important;
-            visibility: visible !important;
             overflow-x: auto !important;
-            overflow-y: visible !important;
-            -webkit-overflow-scrolling: touch;
             background-color: #fdfdfe;
             width: 100%;
         }
@@ -79,88 +85,47 @@
             border-bottom: 2px solid #dee2e6;
             font-weight: 600;
             padding: 8px 10px;
-            display: table-cell !important;
         }
         td {
             color: #212529;
             font-weight: bold;
             font-size: 12px;
-            padding: 8px;
+            padding: 8px 10px;
             border-bottom: 1px solid #f1f3f5;
         }
         /* Responsive Layout Rules */
         @media (max-width: 767px) {
             body {
-                padding: 6px;
-                overflow-y: auto !important; /* Force overall layout vertical scrolling on mobile */
+                padding: 8px;
             }
             #dashboard-container {
-                display: flex !important;
-                flex-direction: column !important;
-                height: auto !important;
-                overflow: visible !important;
-                gap: 10px;
+                gap: 20px;
             }
             #map-container {
-                height: 320px !important;
-                min-height: 320px !important;
+                height: 380px !important;
+                min-height: 350px !important;
             }
             #acc-container {
-                height: 300px !important;
+                height: 330px !important;
                 min-height: 300px !important;
             }
-            #metrics-panel {
-                display: block !important;
-                visibility: visible !important;
-                margin-top: 4px;
-                padding: 10px;
-                height: auto !important;
-            }
-            #metrics-table-container {
-                display: block !important;
-                visibility: visible !important;
-            }
-            table {
-                font-size: 11px;
-            }
-            th, td {
-                padding: 8px 6px;
-            }
         }
-        /* Target Tablet and Small Laptop viewports, including 11" 1900x1200 landscapes */
-        @media (min-width: 768px) and (max-width: 1200px) {
+        @media (min-width: 992px) {
             #dashboard-container {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 8px;
+                gap: 24px;
             }
             .full-width-on-desktop {
                 grid-column: span 2;
             }
             #map-container {
-                height: 48vh !important;
+                height: 58vh !important;
+                min-height: 480px !important;
             }
             #acc-container {
-                height: 48vh !important;
-            }
-            th, td {
-                padding: 10px 8px;
-            }
-        }
-        @media (min-width: 1201px) {
-            #dashboard-container {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-            }
-            .full-width-on-desktop {
-                grid-column: span 2;
-            }
-            #map-container {
-                height: 55vh !important;
-            }
-            #acc-container {
-                height: 55vh !important;
+                height: 50vh !important;
+                min-height: 400px !important;
             }
         }
     </style>
