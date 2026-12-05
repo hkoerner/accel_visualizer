@@ -185,15 +185,37 @@
             resizeObserver.observe(document.getElementById("dashboard-container"));
 
             mapDiv.on("plotly_click", function(data) {
-                if (!data || !data.points || data.points.length === 0) return;
+                console.log("plotly_click event fired:", data);
+                if (!data || !data.points || data.points.length === 0) {
+                    console.warn("Event data or points are empty or missing.");
+                    return;
+                }
 
-                const filteredIdx = data.points[0].pointIndex;
-                const masterIdx = filteredToMasterIdx[filteredIdx];
+                const point = data.points[0];
+                console.log("Clicked point structure:", point);
+
+                let masterIdx = null;
+                if (point.customdata && point.customdata.length >= 6) {
+                    masterIdx = parseInt(point.customdata[5]);
+                    console.log("Extracted master index directly from customdata[5]:", masterIdx);
+                } else if (typeof point.pointIndex !== 'undefined') {
+                    masterIdx = filteredToMasterIdx[point.pointIndex];
+                    console.log("Fallback to pointIndex mapping:", masterIdx);
+                }
+
+                if (masterIdx === null || typeof masterIdx === 'undefined' || masterIdx < 0 || masterIdx >= strokeData.length) {
+                    console.error("Extracted master index is invalid, out of bounds, or undefined:", masterIdx);
+                    return;
+                }
 
                 const row = strokeData[masterIdx];
-                if (!row) return;
+                if (!row) {
+                    console.error("Record not found at master index:", masterIdx);
+                    return;
+                }
 
                 const strokeNum = row.stroke_num;
+                console.log("Rendering profile data for stroke:", strokeNum);
 
                 const getPrevData = () => (masterIdx - 1 >= 0) ? strokeData[masterIdx - 1] : {"x": [], "y": []};
                 const getNextData = () => (masterIdx + 1 < strokeData.length) ? strokeData[masterIdx + 1] : {"x": [], "y": []};
@@ -241,6 +263,8 @@
                     });
                 }
             });
+        } else {
+            console.error("Could not locate mapDiv or accDiv plotly-graph-div nodes inside layout.");
         }
     });
     </script>
