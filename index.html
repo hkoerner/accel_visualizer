@@ -177,15 +177,15 @@
             
             const prev_x = idx > 0 ? records[idx - 1].x : [];
             const prev_y = idx > 0 ? records[idx - 1].y : [];
-            const prev_name = idx > 0 ? 'Stroke ' + records[idx - 1].stroke_num + ' (Prev)' : 'No Prev';
+            const prev_name = idx > 0 ? 'Stroke ' + records[idx - 1].stroke_num : 'No Prev';
             
             const curr_x = row.x;
             const curr_y = row.y;
-            const curr_name = 'Stroke ' + row.stroke_num + ' (Selected)';
+            const curr_name = 'Stroke ' + row.stroke_num ;
             
             const next_x = idx < records.length - 1 ? records[idx + 1].x : [];
             const next_y = idx < records.length - 1 ? records[idx + 1].y : [];
-            const next_name = idx < records.length - 1 ? 'Stroke ' + records[idx + 1].stroke_num + ' (Next)' : 'No Next';
+            const next_name = idx < records.length - 1 ? 'Stroke ' + records[idx + 1].stroke_num : 'No Next';
             
             const accDiv = document.getElementById('acc_div');
             if (accDiv && accDiv.data) {
