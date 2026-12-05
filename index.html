@@ -184,7 +184,7 @@
             });
             resizeObserver.observe(document.getElementById("dashboard-container"));
 
-            mapDiv.on("plotly_click", function(data)) {
+            mapDiv.on("plotly_click", function(data) {
                 if (!data || !data.points || data.points.length === 0) return;
 
                 const filteredIdx = data.points[0].pointIndex;
